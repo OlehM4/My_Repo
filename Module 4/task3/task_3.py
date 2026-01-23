@@ -4,13 +4,15 @@ from colorama import Fore
 
 
 def print_tree(path, space=""):
-    for item in path.iterdir():
-        if item.is_dir():
-            print(Fore.RED + space + item.name + "/")
-            print_tree(item, space+"    ")     
-        else:
-           print(Fore.GREEN + space + item.name)
-        
+    try:
+        for item in path.iterdir():
+            if item.is_dir():
+                print(Fore.RED + space + item.name + "/")
+                print_tree(item, space+"    ")     
+            else:
+                print(Fore.GREEN + space + item.name)
+    except Exception as e:
+        print(e)   
 
 def main():
     base_path = Path(sys.argv[1])

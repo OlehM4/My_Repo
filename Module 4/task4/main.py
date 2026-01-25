@@ -5,24 +5,18 @@ def parse_input(user_input):
 
 def add_contact(args, contact):
     name, phone = args
-    try:
-        contact[name] = int(phone)
-    except Exception as e:
-        print(f"The phone number must only contain numbers: {e}")
-        return "Contact not added."
+    contact[name] = int(phone)
     return "Contact added."
     
 def change_contact(args, contact):
     name, phone = args
     
-    try:
-        if name in contact:
-            contact[name] = int(phone)
-            return "Contact updated."
-        return "Contact not defined!"
-    except Exception as e:
-        print(f"The phone number must only contain numbers: {e}")
-        return "Contact not updated."
+    if name in contact:
+        contact[name] = int(phone)
+        return "Contact updated."
+    
+    return "Contact not defined!"
+        
     
     
 def show_phone(args, contact):
